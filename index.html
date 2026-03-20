@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html lang="es" style="background:#07070f">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hábitos · Aiko</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #07070f;
+    --bg2:      #0d0d1c;
+    --bg3:      #12122a;
+    --border:   #1a1a30;
+    --text:     #ccc8d8;
+    --dim:      #5a5570;
+    --white:    #eeeaf8;
+
+```
+--c1: #a78bfa; /* Biblia - violeta */
+--c2: #34d399; /* Volley - verde */
+--c3: #60a5fa; /* Leer - azul */
+--c4: #f472b6; /* Uni - rosa */
+```
+
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Crimson Pro’, Georgia, serif;
+min-height: 100vh;
+padding: 0 16px 60px;
+}
+
+body::before {
+content:’’;
+position:fixed; inset:0;
+background:
+radial-gradient(ellipse 70% 35% at 50% 0%, rgba(167,139,250,0.07) 0%, transparent 70%),
+radial-gradient(ellipse 40% 50% at 90% 90%, rgba(52,211,153,0.04) 0%, transparent 60%);
+pointer-events:none; z-index:0;
+}
+
+.app { position:relative; z-index:1; max-width:680px; margin:0 auto; }
+
+/* ── Header ── */
+header {
+text-align:center;
+padding: 36px 0 24px;
+border-bottom: 1px solid rgba(167,139,250,0.15);
+margin-bottom: 28px;
+}
+
+.stars { color:#a78bfa; letter-spacing:10px; font-size:1rem; opacity:0.6; margin-bottom:10px; display:block; }
+
+header h1 {
+font-family:‘Cinzel’,serif;
+font-size:1.5rem;
+font-weight:600;
+color:#c4b5fd;
+letter-spacing:0.14em;
+text-transform:uppercase;
+}
+
+header .sub {
+font-size:0.82rem;
+color:var(–dim);
+margin-top:5px;
+font-style:italic;
+}
+
+#date-display { font-size:0.78rem; color:var(–dim); margin-top:4px; }
+
+/* ── Summary strip ── */
+.summary {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-bottom:26px;
+}
+
+.summary-box {
+background:var(–bg2);
+border:1px solid var(–border);
+border-radius:12px;
+padding:14px 10px;
+text-align:center;
+}
+
+.summary-box .num {
+font-family:‘Cinzel’,serif;
+font-size:1.5rem;
+color:#c4b5fd;
+display:block;
+}
+
+.summary-box .lbl {
+font-size:0.63rem;
+color:var(–dim);
+text-transform:uppercase;
+letter-spacing:0.1em;
+margin-top:3px;
+display:block;
+}
+
+/* ── Tabs ── */
+.tabs {
+display:flex; gap:2px;
+background:var(–bg2);
+border:1px solid var(–border);
+border-radius:10px;
+padding:4px;
+margin-bottom:26px;
+}
+
+.tab {
+flex:1; text-align:center;
+padding:9px 6px;
+font-family:‘Cinzel’,serif;
+font-size:0.66rem;
+letter-spacing:0.1em;
+text-transform:uppercase;
+color:var(–dim);
+border-radius:7px;
+cursor:pointer;
+border:none;
+background:transparent;
+transition:all 0.2s;
+}
+
+.tab.active {
+background:var(–bg3);
+color:#c4b5fd;
+border:1px solid rgba(167,139,250,0.25);
+}
+
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* ── Section label ── */
+.sec-title {
+font-family:‘Cinzel’,serif;
+font-size:0.65rem;
+letter-spacing:0.18em;
+text-transform:uppercase;
+color:#7c6fd0;
+margin-bottom:14px;
+display:flex; align-items:center; gap:10px;
+}
+.sec-title::after { content:’’; flex:1; height:1px; background:rgba(167,139,250,0.15); }
+
+/* ── Habit cards ── */
+.habits { display:flex; flex-direction:column; gap:13px; margin-bottom:26px; }
+
+.habit-card {
+background:var(–bg2);
+border:1px solid var(–border);
+border-radius:14px;
+padding:16px 18px;
+display:flex;
+align-items:center;
+gap:16px;
+cursor:pointer;
+transition:all 0.2s;
+position:relative;
+overflow:hidden;
+-webkit-tap-highlight-color: transparent;
+}
+
+.habit-card::before {
+content:’’;
+position:absolute; left:0; top:0; bottom:0;
+width:3px;
+background:var(–hc);
+border-radius:14px 0 0 14px;
+}
+
+.habit-card.done {
+background:#1a1030;
+border-color:#3d2a6a;
+}
+
+.habit-icon {
+width:44px; height:44px;
+border-radius:12px;
+background:#1e1540;
+border:1px solid rgba(167,139,250,0.3);
+display:flex; align-items:center; justify-content:center;
+font-size:1.3rem;
+flex-shrink:0;
+transition:all 0.2s;
+}
+
+.habit-card.done .habit-icon {
+background:#251a50;
+}
+
+.habit-info { flex:1; }
+
+.habit-name {
+font-family:‘Cinzel’,serif;
+font-size:0.88rem;
+color:var(–white);
+letter-spacing:0.04em;
+}
+
+.habit-streak {
+font-size:0.72rem;
+color:var(–dim);
+margin-top:3px;
+}
+
+.habit-streak span { color:var(–hc); }
+
+/* Week mini dots */
+.habit-week {
+display:flex; gap:4px; margin-top:8px;
+}
+
+.hw-dot {
+width:8px; height:8px;
+border-radius:50%;
+background:var(–border);
+transition:all 0.2s;
+}
+
+.hw-dot.done { background:var(–hc); }
+.hw-dot.today { box-shadow:0 0 0 2px color-mix(in srgb, var(–hc) 40%, transparent); }
+
+.habit-check {
+width:28px; height:28px;
+border-radius:50%;
+border:2px solid color-mix(in srgb, var(–hc) 40%, var(–border));
+display:flex; align-items:center; justify-content:center;
+font-size:0.9rem;
+color:transparent;
+flex-shrink:0;
+transition:all 0.25s;
+}
+
+.habit-card.done .habit-check {
+background:var(–hc);
+border-color:var(–hc);
+color:#07070f;
+}
+
+/* ── Progress today ── */
+.today-progress {
+background:var(–bg2);
+border:1px solid var(–border);
+border-radius:14px;
+padding:18px 20px;
+margin-bottom:26px;
+}
+
+.tp-header {
+display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;
+}
+
+.tp-title {
+font-family:‘Cinzel’,serif;
+font-size:0.75rem;
+letter-spacing:0.1em;
+color:#c4b5fd;
+text-transform:uppercase;
+}
+
+.tp-count {
+font-family:‘Cinzel’,serif;
+font-size:0.75rem;
+color:var(–dim);
+}
+
+.tp-bar {
+height:6px;
+background:var(–border);
+border-radius:99px;
+overflow:hidden;
+}
+
+.tp-fill {
+height:100%;
+border-radius:99px;
+background:linear-gradient(90deg, #7c3aed, #a78bfa);
+transition:width 0.4s ease;
+}
+
+/* ── History ── */
+.history-list { display:flex; flex-direction:column; gap:12px; }
+
+.history-day {
+background:var(–bg2);
+border:1px solid var(–border);
+border-radius:12px;
+padding:16px 18px;
+}
+
+.hd-date {
+font-family:‘Cinzel’,serif;
+font-size:0.65rem;
+letter-spacing:0.12em;
+color:#7c6fd0;
+text-transform:uppercase;
+margin-bottom:10px;
+}
+
+.hd-habits { display:flex; flex-wrap:wrap; gap:7px; }
+
+.hd-pill {
+display:inline-flex; align-items:center; gap:5px;
+border-radius:99px;
+padding:3px 10px;
+font-size:0.72rem;
+border:1px solid;
+}
+
+.hd-pill.done {
+background:rgba(167,139,250,0.12);
+border-color:rgba(167,139,250,0.35);
+color:var(–hc);
+}
+
+.hd-pill.miss {
+background:transparent;
+border-color:var(–border);
+color:var(–dim);
+text-decoration:line-through;
+opacity:0.5;
+}
+
+.empty { text-align:center; color:var(–dim); font-style:italic; padding:40px 20px; }
+
+/* ── Calendar heatmap ── */
+.heatmap-grid {
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:5px;
+margin-bottom:20px;
+}
+
+.hm-label {
+text-align:center;
+font-size:0.55rem;
+color:var(–dim);
+font-family:‘Cinzel’,serif;
+letter-spacing:0.04em;
+padding:2px 0;
+}
+
+.hm-cell {
+aspect-ratio:1;
+border-radius:6px;
+display:flex; align-items:center; justify-content:center;
+font-size:0.65rem;
+border:1px solid var(–border);
+background:var(–bg2);
+color:var(–dim);
+transition:all 0.2s;
+}
+
+.ornament {
+text-align:center;
+color:#4a3d8a;
+opacity:0.5;
+font-size:0.75rem;
+letter-spacing:10px;
+margin:16px 0;
+}
+</style>
+
+</head>
+<body style="background:#07070f">
+<div class="app">
+
+  <header>
+    <span class="stars">✦ ✦ ✦</span>
+    <h1>Hábitos · Aiko</h1>
+    <div class="sub">Disciplina es libertad</div>
+    <div id="date-display"></div>
+  </header>
+
+  <!-- Summary -->
+
+  <div class="summary" id="summary"></div>
+
+  <!-- Progress today -->
+
+  <div class="today-progress">
+    <div class="tp-header">
+      <span class="tp-title">Progreso de hoy</span>
+      <span class="tp-count" id="tp-count">0 / 4</span>
+    </div>
+    <div class="tp-bar"><div class="tp-fill" id="tp-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Tabs -->
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('hoy')">Hoy</button>
+    <button class="tab" onclick="switchTab('historial')">Historial</button>
+    <button class="tab" onclick="switchTab('progreso')">Progreso</button>
+  </div>
+
+  <!-- HOY -->
+
+  <div class="panel active" id="panel-hoy">
+    <div class="sec-title">Mis Hábitos</div>
+    <div class="habits" id="habits-list"></div>
+    <div class="ornament">· · · ✦ · · ·</div>
+  </div>
+
+  <!-- HISTORIAL -->
+
+  <div class="panel" id="panel-historial">
+    <div class="sec-title">Historial</div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- PROGRESO -->
+
+  <div class="panel" id="panel-progreso">
+    <div class="sec-title">Últimos 28 días</div>
+    <div class="heatmap-grid" id="heatmap"></div>
+  </div>
+
+</div>
+
+<script>
+const HABITS = [
+  { id:'biblia',   name:'Leer Biblia',       icon:'📖', color:'#a78bfa' },
+  { id:'volley',   name:'Volley',             icon:'🏐', color:'#34d399' },
+  { id:'leer',     name:'Leer',               icon:'📚', color:'#60a5fa' },
+  { id:'uni',      name:'Estudiar para la uni', icon:'🎓', color:'#f472b6' },
+];
+
+const DAY_NAMES = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+
+// ── Storage ──────────────────────────────────────────────────
+function getData(k, def) {
+  try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; }
+}
+function setData(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+// history: { "2026-03-18": { biblia: true, volley: false, ... } }
+let history = getData('aiko_history', {});
+
+// ── Date helpers ─────────────────────────────────────────────
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function fmtLong(str) {
+  const [y,m,d] = str.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('es-MX',
+    { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+
+function getWeekDays() {
+  const t = new Date(); t.setHours(0,0,0,0);
+  const dow = t.getDay();
+  const mon = new Date(t); mon.setDate(t.getDate() - (dow===0?6:dow-1));
+  return Array.from({length:7}, (_,i) => {
+    const d = new Date(mon); d.setDate(mon.getDate()+i);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  });
+}
+
+const TODAY = todayStr();
+
+// Ensure today exists
+if (!history[TODAY]) history[TODAY] = {};
+
+// ── Streak per habit ─────────────────────────────────────────
+function getStreak(habitId) {
+  let streak = 0;
+  const d = new Date(); d.setHours(0,0,0,0);
+  while (true) {
+    const s = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (history[s]?.[habitId]) { streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  return streak;
+}
+
+// ── Toggle habit ─────────────────────────────────────────────
+function toggle(habitId) {
+  if (!history[TODAY]) history[TODAY] = {};
+  history[TODAY][habitId] = !history[TODAY][habitId];
+  setData('aiko_history', history);
+  renderAll();
+}
+
+// ── Render ───────────────────────────────────────────────────
+function renderAll() {
+  renderSummary();
+  renderHabits();
+  renderProgress();
+}
+
+function renderSummary() {
+  const todayDone = HABITS.filter(h => history[TODAY]?.[h.id]).length;
+  // Best streak across all habits
+  const bestStreak = Math.max(...HABITS.map(h => getStreak(h.id)));
+  // Total days with at least 1 habit
+  const totalDays = Object.keys(history).filter(d => HABITS.some(h => history[d]?.[h.id])).length;
+
+  document.getElementById('summary').innerHTML = `
+    <div class="summary-box">
+      <span class="num">${todayDone}/4</span>
+      <span class="lbl">Hoy</span>
+    </div>
+    <div class="summary-box">
+      <span class="num">${bestStreak}</span>
+      <span class="lbl">Racha mayor</span>
+    </div>
+    <div class="summary-box">
+      <span class="num">${totalDays}</span>
+      <span class="lbl">Días activos</span>
+    </div>
+  `;
+
+  // Progress bar
+  const pct = (todayDone / 4) * 100;
+  document.getElementById('tp-fill').style.width = pct + '%';
+  document.getElementById('tp-count').textContent = `${todayDone} / 4`;
+}
+
+function renderHabits() {
+  const weekDays = getWeekDays();
+  const list = document.getElementById('habits-list');
+  list.innerHTML = '';
+
+  HABITS.forEach(h => {
+    const done   = !!history[TODAY]?.[h.id];
+    const streak = getStreak(h.id);
+    const c = h.color;
+
+    const weekDots = weekDays.map((d, i) => {
+      const isDone  = !!history[d]?.[h.id];
+      const isToday = d === TODAY;
+      const dotBg   = isDone ? c : '#1a1a30';
+      const dotShadow = isToday ? `box-shadow:0 0 0 2px ${c}40` : '';
+      return `<div style="width:8px;height:8px;border-radius:50%;background:${dotBg};${dotShadow};flex-shrink:0"></div>`;
+    }).join('');
+
+    const cardBg     = done ? `background:#1a1030;border:1px solid ${c}55` : 'background:#0d0d1c;border:1px solid #1a1a30';
+    const iconBg     = `background:#1e1540;border:1px solid ${c}44`;
+    const checkStyle = done
+      ? `background:${c};border:2px solid ${c};color:#07070f`
+      : `background:transparent;border:2px solid ${c}44;color:transparent`;
+    const streakColor = `color:${c}`;
+    const leftBar    = `background:${c}`;
+
+    const card = document.createElement('div');
+    card.style.cssText = `${cardBg};border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;margin-bottom:0`;
+    card.innerHTML = `
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;${leftBar};border-radius:14px 0 0 14px"></div>
+      <div style="width:44px;height:44px;border-radius:12px;${iconBg};display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">${h.icon}</div>
+      <div style="flex:1">
+        <div style="font-family:'Cinzel',serif;font-size:0.88rem;color:#eeeaf8;letter-spacing:0.04em">${h.name}</div>
+        <div style="font-size:0.72rem;color:#5a5570;margin-top:3px">Racha: <span style="${streakColor}">${streak} día${streak!==1?'s':''}</span></div>
+        <div style="display:flex;gap:4px;margin-top:8px">${weekDots}</div>
+      </div>
+      <div style="width:28px;height:28px;border-radius:50%;${checkStyle};display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0">${done ? '✓' : ''}</div>
+    `;
+    card.onclick = () => toggle(h.id);
+    list.appendChild(card);
+  });
+}
+
+function renderProgress() {
+  const count = document.getElementById('tp-count');
+  if (count) {
+    const done = HABITS.filter(h => history[TODAY]?.[h.id]).length;
+    count.textContent = `${done} / 4`;
+    document.getElementById('tp-fill').style.width = (done/4*100) + '%';
+  }
+}
+
+// ── History panel ────────────────────────────────────────────
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const days = Object.keys(history).sort((a,b) => b.localeCompare(a));
+
+  if (days.length === 0) {
+    list.innerHTML = '<div class="empty">Aún no hay registros.<br>Comienza hoy.</div>';
+    return;
+  }
+
+  list.innerHTML = '';
+  days.forEach(day => {
+    const div = document.createElement('div');
+    div.className = 'history-day';
+    const pills = HABITS.map(h => {
+      const done = !!history[day]?.[h.id];
+      return `<span class="hd-pill ${done?'done':'miss'}" style="--hc:${h.color}">${h.icon} ${h.name}</span>`;
+    }).join('');
+
+    div.innerHTML = `
+      <div class="hd-date">${fmtLong(day)}</div>
+      <div class="hd-habits">${pills}</div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ── Heatmap ──────────────────────────────────────────────────
+function renderHeatmap() {
+  const grid = document.getElementById('heatmap');
+  grid.innerHTML = '';
+
+  // Day headers
+  DAY_NAMES.forEach(n => {
+    const h = document.createElement('div');
+    h.className = 'hm-label';
+    h.textContent = n;
+    grid.appendChild(h);
+  });
+
+  // 28 days from last monday 4 weeks ago
+  const start = new Date(); start.setHours(0,0,0,0);
+  const dow = start.getDay();
+  start.setDate(start.getDate() - (dow===0?6:dow-1) - 21);
+
+  for (let i = 0; i < 28; i++) {
+    const d = new Date(start); d.setDate(start.getDate()+i);
+    const str = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const done  = HABITS.filter(h => history[str]?.[h.id]).length;
+    const isToday = str === TODAY;
+    const isFuture = d > new Date();
+
+    const opacity = isFuture ? 0 : done === 0 ? 0 : done === 1 ? 0.25 : done === 2 ? 0.45 : done === 3 ? 0.7 : 1;
+    const cell = document.createElement('div');
+    cell.className = 'hm-cell';
+    cell.style.background = isFuture ? 'transparent' :
+      done === 0 ? 'var(--bg2)' : `rgba(167,139,250,${opacity})`;
+    cell.style.borderColor = isToday ? '#a78bfa' : 'var(--border)';
+    cell.style.color = done > 0 ? '#eeeaf8' : 'var(--dim)';
+    cell.textContent = isFuture ? '' : done > 0 ? done : d.getDate();
+    grid.appendChild(cell);
+  }
+}
+
+// ── Tabs ─────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) =>
+    t.classList.toggle('active', ['hoy','historial','progreso'][i] === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if (name === 'historial') renderHistory();
+  if (name === 'progreso')  renderHeatmap();
+}
+
+// ── Init ─────────────────────────────────────────────────────
+document.getElementById('date-display').textContent =
+  new Date().toLocaleDateString('es-MX',
+    { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+renderAll();
+</script>
+
+</body>
+</html>
